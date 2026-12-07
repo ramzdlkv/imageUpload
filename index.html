@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVLOEV TECH | Cyber Store</title>
+    <!-- Шрифт Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Иконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #050510; /* Глубокий темный */
+            --card-bg: rgba(20, 20, 35, 0.7);
+            --primary: #00f3ff; /* Neon Cyan */
+            --secondary: #bc13fe; /* Neon Purple */
+            --text-main: #ffffff;
+            --text-sec: #a0a0b0;
+            --glass-border: 1px solid rgba(0, 243, 255, 0.15);
+            --shadow: 0 10px 40px -10px rgba(0, 243, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(188, 19, 254, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.08), transparent 25%);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 5, 16, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .logo i { color: var(--primary); }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* --- CONTAINER & SECTIONS --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: var(--text-main);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* --- FORMS (Glassmorphism) --- */
+        .auth-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: var(--glass-border);
+            border-radius: 15px;
+            padding: 50px;
+            max-width: 450px;
+            margin: 60px auto;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, var(--primary), #00c3cc);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-sec);
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .toggle-link span { color: var(--primary); font-weight: 700; }
+        .toggle-link span:hover { text-decoration: underline; }
+
+        /* --- PRODUCT GRID --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-badge {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        .price-tag {
+            color: var(--text-main);
+            font-size: 24px;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .product-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .specs-preview {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: var(--text-sec);
+            flex-wrap: wrap;
+        }
+
+        .spec-item {
+            background: rgba(255,255,255,0.05);
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-view { background: #2a2a35; color: white; }
+        .btn-edit { background: var(--secondary); color: white; }
+        .btn-delete { background: rgba(255, 50, 50, 0.15); color: #ff5555; border: 1px solid rgba(255, 50, 50, 0.3); }
+
+        .action-btn:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+        /* --- MODALS --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 16, 0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #10101a;
+            border: 1px solid var(--primary);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            padding: 40px;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px rgba(0, 243, 255, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: var(--text-sec);
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal:hover { color: var(--primary); transform: rotate(90deg); }
+
+        /* --- TOAST NOTIFICATIONS --- */
+        #toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .toast {
+            background: rgba(20, 20, 35, 0.95);
+            border-left: 4px solid var(--primary);
+            color: white;
+            padding: 15px 25px;
+            margin-top: 10px;
+            border-radius: 4px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.3s ease;
+            font-size: 14px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px;
+            margin-top: 50px;
+            border-top: 1px solid #1a1a25;
+            color: #555;
+        }
+        .socials a {
+            color: var(--text-sec);
+            margin: 0 15px;
+            font-size: 22px;
+            transition: 0.3s;
+        }
+        .socials a:hover { color: var(--primary); text-shadow: 0 0 15px var(--primary); }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fa-solid fa-bolt"></i> EVLOEV TECH</div>
+        <div id="navActions">
+            <!-- Кнопки JS -->
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- AUTH SECTION -->
+        <div id="authSection">
+            <div class="auth-container">
+                <h2 class="section-title" style="text-align: center; display: block; margin-bottom: 30px;" id="authTitle">ВХОД</h2>
+                
+                <div id="nameFields" class="hidden">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="firstname" placeholder="Имя">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user-tag"></i>
+                        <input type="text" id="lastname" placeholder="Фамилия">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email адрес">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Пароль">
+                </div>
+
+                <button class="btn-primary" onclick="handleAuth()">ПОДТВЕРДИТЬ</button>
+                <div class="toggle-link" onclick="toggleAuthMode()">
+                    <span id="authToggleText">Нет аккаунта? Создать</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SHOP SECTION -->
+        <div id="shopSection" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h2 class="section-title" style="margin:0">КАТАЛОГ УСТРОЙСТВ</h2>
+                <!-- ИСПРАВЛЕННАЯ КНОПКА -->
+                <button class="btn-primary" style="width: auto; padding: 12px 30px;" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus"></i> ДОБАВИТЬ ТОВАР
+                </button>
+            </div>
+
+            <div id="productsList" class="products-grid">
+                <!-- Товары -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL: ADD/EDIT PRODUCT -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('productModal')">&times;</span>
+            <h2 class="section-title" id="modalTitle" style="font-size: 24px; margin-bottom: 25px;">ТОВАР</h2>
+            <input type="hidden" id="edit_id">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="input-group"><i class="fa-solid fa-tag"></i><input type="text" id="p_brand" placeholder="Бренд"></div>
+                <div class="input-group"><i class="fa-solid fa-barcode"></i><input type="text" id="p_model" placeholder="Модель"></div>
+            </div>
+            <div class="input-group"><i class="fa-solid fa-heading"></i><input type="text" id="p_title" placeholder="Название товара"></div>
+            <div class="input-group"><i class="fa-solid fa-align-left"></i><textarea id="p_desc" rows="3" placeholder="Описание"></textarea></div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                <div class="input-group"><i class="fa-solid fa-money-bill"></i><input type="number" id="p_price" placeholder="Цена"></div>
+                <div class="input-group"><i class="fa-solid fa-boxes-stacked"></i><input type="number" id="p_qty" placeholder="Кол-во"></div>
+                <select id="p_storage" style="padding-left: 50px;">
+                    <option value="64GB">64 GB</option>
+                    <option value="128GB">128 GB</option>
+                    <option value="256GB">256 GB</option>
+                    <option value="512GB">512 GB</option>
+                    <option value="1TB">1 TB</option>
+                </select>
+            </div>
+            <div class="input-group"><i class="fa-solid fa-palette"></i><input type="text" id="p_color" placeholder="Цвет"></div>
+
+            <h4 style="color: var(--primary); margin: 25px 0 15px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-microchip"></i> ХАРАКТЕРИСТИКИ</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="input-group"><input type="text" id="p_screen" placeholder="Экран" style="padding-left: 15px;"></div>
+                <div class="input-group"><input type="text" id="p_camera" placeholder="Камера" style="padding-left: 15px;"></div>
+                <div class="input-group"><input type="text" id="p_battery" placeholder="Батарея" style="padding-left: 15px;"></div>
+                <div class="input-group"><input type="text" id="p_os" placeholder="ОС" style="padding-left: 15px;"></div>
+                <div class="input-group"><input type="text" id="p_cpu" placeholder="CPU" style="padding-left: 15px;"></div>
+                <div class="input-group"><input type="text" id="p_ram" placeholder="RAM" style="padding-left: 15px;"></div>
+            </div>
+
+            <button class="btn-primary" onclick="saveProduct()">СОХРАНИТЬ</button>
+        </div>
+    </div>
+
+    <!-- MODAL: VIEW DETAILS -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('viewModal')">&times;</span>
+            <div id="viewContent"></div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+        <p style="margin-top: 15px; font-size: 12px; letter-spacing: 2px;">DESIGNED FOR ABDUL-RAHIM EVLOEV</p>
+    </footer>
+
+    <script>
+        const API_URL = "http://localhost:5000/api";
+        let isLoginMode = true;
+        let token = localStorage.getItem('token');
+        let isEditMode = false;
+
+        // --- UTILS ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.borderLeftColor = type === 'error' ? '#ff5555' : 'var(--primary)';
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-check-circle'}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Специальная функция для кнопки добавления
+        function openAddModal() {
+            isEditMode = false;
+            document.getElementById('modalTitle').innerText = "НОВЫЙ ТОВАР";
+            document.getElementById('edit_id').value = "";
+            
+            // Очистка всех полей
+            document.querySelectorAll('#productModal input, #productModal textarea').forEach(el => el.value = '');
+            document.getElementById('p_storage').value = '64GB';
+            
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            if(id === 'productModal') isEditMode = false;
+        }
+
+        // --- AUTH ---
+        function updateNav() {
+            const nav = document.getElementById('navActions');
+            if (token) {
+                nav.innerHTML = `<button class="nav-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> ВЫЙТИ</button>`;
+            } else {
+                nav.innerHTML = ``; 
+            }
+        }
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').innerText = isLoginMode ? "ВХОД" : "РЕГИСТРАЦИЯ";
+            document.getElementById('authToggleText').innerText = isLoginMode ? "Нет аккаунта? Создать" : "Есть аккаунт? Войти";
+            document.getElementById('nameFields').classList.toggle('hidden');
+        }
+
+        async function handleAuth() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            let url = isLoginMode ? `${API_URL}/user/login` : `${API_URL}/user/registration`;
+            let body = { email, password };
+
+            if (!isLoginMode) {
+                body.firstname = document.getElementById('firstname').value;
+                body.lastname = document.getElementById('lastname').value;
+            }
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message);
+
+                token = data.token;
+                localStorage.setItem('token', token);
+                showToast("Успешный вход!");
+                initApp();
+
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            token = null;
+            initApp();
+            showToast("Вы вышли из системы");
+        }
+
+        // --- PRODUCTS ---
+        async function loadProducts() {
+            try {
+                const res = await fetch(`${API_URL}/product/getproducts`);
+                const products = await res.json();
+                renderProducts(products);
+            } catch (err) { console.error(err); }
+        }
+
+        async function saveProduct() {
+            const id = document.getElementById('edit_id').value;
+            const productData = {
+                brand: document.getElementById('p_brand').value,
+                model: document.getElementById('p_model').value,
+                title: document.getElementById('p_title').value,
+                description: document.getElementById('p_desc').value,
+                price: Number(document.getElementById('p_price').value),
+                quantity: Number(document.getElementById('p_qty').value),
+                storage: document.getElementById('p_storage').value,
+                color: document.getElementById('p_color').value,
+                screen: document.getElementById('p_screen').value,
+                camera: document.getElementById('p_camera').value,
+                battery: document.getElementById('p_battery').value,
+                os: document.getElementById('p_os').value,
+                cpu: document.getElementById('p_cpu').value,
+                ram: document.getElementById('p_ram').value
+            };
+
+            const url = isEditMode ? `${API_URL}/product/updateproduct/${id}` : `${API_URL}/product/addproduct`;
+            const method = isEditMode ? 'PATCH' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(productData)
+                });
+                
+                if(res.ok) {
+                    closeModal('productModal');
+                    loadProducts();
+                    showToast(isEditMode ? "Товар обновлен" : "Товар добавлен");
+                } else {
+                    showToast("Ошибка сохранения", 'error');
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        async function deleteProduct(id) {
+            if(!confirm("Удалить этот товар?")) return;
+            try {
+                await fetch(`${API_URL}/product/deleteproduct/${id}`, { method: 'DELETE' });
+                loadProducts();
+                showToast("Товар удален");
+            } catch (err) { console.error(err); }
+        }
+
+        async function viewProduct(id) {
+            try {
+                const res = await fetch(`${API_URL}/product/getproduct/${id}`);
+                const p = await res.json();
+                
+                document.getElementById('viewContent').innerHTML = `
+                    <h2 style="color:var(--primary); font-size:32px; margin-bottom:5px;">${p.brand} ${p.model}</h2>
+                    <h3 style="color:var(--text-sec); margin-bottom:20px;">${p.title}</h3>
+                    <p style="font-size:28px; font-weight:900; margin:20px 0; color:white;">${p.price} ₽</p>
+                    <p style="line-height:1.6; color:#ccc; margin-bottom:30px;">${p.description}</p>
+                    
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; background:rgba(255,255,255,0.03); padding:25px; border-radius:10px; border:1px solid #333;">
+                        <div><b style="color:var(--primary)">Память:</b> ${p.storage}</div>
+                        <div><b style="color:var(--primary)">Цвет:</b> ${p.color}</div>
+                        <div><b style="color:var(--primary)">Процессор:</b> ${p.specs?.cpu || '-'}</div>
+                        <div><b style="color:var(--primary)">ОЗУ:</b> ${p.specs?.ram || '-'}</div>
+                        <div><b style="color:var(--primary)">Экран:</b> ${p.specs?.screen || '-'}</div>
+                        <div><b style="color:var(--primary)">Камера:</b> ${p.specs?.camera || '-'}</div>
+                    </div>
+                `;
+                document.getElementById('viewModal').style.display = 'flex';
+            } catch (err) { showToast("Ошибка загрузки", 'error'); }
+        }
+
+        async function editProduct(id) {
+            try {
+                const res = await fetch(`${API_URL}/product/getproduct/${id}`);
+                const p = await res.json();
+                
+                isEditMode = true;
+                document.getElementById('modalTitle').innerText = "РЕДАКТИРОВАНИЕ";
+                document.getElementById('edit_id').value = p._id;
+                document.getElementById('p_brand').value = p.brand;
+                document.getElementById('p_model').value = p.model;
+                document.getElementById('p_title').value = p.title;
+                document.getElementById('p_desc').value = p.description;
+                document.getElementById('p_price').value = p.price;
+                document.getElementById('p_qty').value = p.quantity;
+                document.getElementById('p_storage').value = p.storage;
+                document.getElementById('p_color').value = p.color;
+                document.getElementById('p_screen').value = p.specs?.screen || '';
+                document.getElementById('p_camera').value = p.specs?.camera || '';
+                document.getElementById('p_battery').value = p.specs?.battery || '';
+                document.getElementById('p_os').value = p.specs?.os || '';
+                document.getElementById('p_cpu').value = p.specs?.cpu || '';
+                document.getElementById('p_ram').value = p.specs?.ram || '';
+                
+                document.getElementById('productModal').style.display = 'flex';
+            } catch (err) { showToast("Ошибка", 'error'); }
+        }
+
+        function renderProducts(products) {
+            const container = document.getElementById('productsList');
+            container.innerHTML = '';
+            products.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="brand-badge">${p.brand}</span>
+                        <span class="price-tag">${p.price} ₽</span>
+                    </div>
+                    <div class="product-title">${p.title}</div>
+                    <div class="specs-preview">
+                        <span class="spec-item"><i class="fa-solid fa-memory"></i> ${p.storage}</span>
+                        <span class="spec-item"><i class="fa-solid fa-microchip"></i> ${p.specs?.ram}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-btn btn-view" onclick="viewProduct('${p._id}')"><i class="fa-solid fa-eye"></i></button>
+                        <button class="action-btn btn-edit" onclick="editProduct('${p._id}')"><i class="fa-solid fa-pen"></i></button>
+                        <button class="action-btn btn-delete" onclick="deleteProduct('${p._id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function initApp() {
+            updateNav();
+            if (token) {
+                document.getElementById('authSection').classList.add('hidden');
+                document.getElementById('shopSection').classList.remove('hidden');
+                loadProducts();
+            } else {
+                document.getElementById('authSection').classList.remove('hidden');
+                document.getElementById('shopSection').classList.add('hidden');
+            }
+        }
+
+        // Start
+        initApp();
+        
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                if(event.target.id === 'productModal') isEditMode = false;
+            }
+        }
+    </script>
+</body>
+</html>
